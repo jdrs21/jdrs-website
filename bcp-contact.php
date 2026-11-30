@@ -26,6 +26,9 @@ $dates      = !empty($dates_arr) ? implode("\r\n　・", $dates_arr) : '（未�
 $terminals  = isset($_POST['terminals'])  ? clean($_POST['terminals'])  : '';
 $attendance = isset($_POST['attendance']) ? clean($_POST['attendance']) : '';
 $note       = isset($_POST['note'])       ? clean($_POST['note'])       : '';
+$media_arr  = isset($_POST['media']) && is_array($_POST['media'])
+              ? array_map('clean', $_POST['media']) : [];
+$media      = !empty($media_arr) ? implode('、', $media_arr) : '―';
 
 if (empty($name) || empty($email) || empty($facility)) {
     header('Location: https://jdrs21.jp/bcp-form.html?error=1');
@@ -48,7 +51,8 @@ $body_admin .= "所在地（都道府県）：" . ($address ?: '―') . "\r\n\r\
 $body_admin .= "■ 参加希望日程\r\n";
 $body_admin .= "　・{$dates}\r\n\r\n";
 $body_admin .= "接続端末数：" . ($terminals ? $terminals . '台' : '―') . "\r\n";
-$body_admin .= "参加形式：" . ($attendance ?: '―') . "\r\n\r\n";
+$body_admin .= "参加形式：" . ($attendance ?: '―') . "\r\n";
+$body_admin .= "どのようにして知りましたか：{$media}\r\n\r\n";
 $body_admin .= "■ ご質問・備考\r\n";
 $body_admin .= ($note ?: '特になし') . "\r\n";
 

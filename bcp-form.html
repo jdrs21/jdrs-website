@@ -555,6 +555,9 @@ body {
   border-color: var(--gold);
   background: rgba(198,153,58,0.06);
 }
+.media-group { gap: 8px; }
+.media-group .radio-item { padding: 8px 12px; }
+.radio-item input[type="checkbox"],
 .radio-item input[type="radio"] {
   appearance: none;
   -webkit-appearance: none;
@@ -569,10 +572,12 @@ body {
   transition: all 0.18s;
   margin: 0;
 }
+.radio-item input[type="checkbox"]:checked,
 .radio-item input[type="radio"]:checked {
   background: var(--gold);
   border-color: var(--gold);
 }
+.radio-item input[type="checkbox"]:checked::after,
 .radio-item input[type="radio"]:checked::after {
   content: '';
   position: absolute;
@@ -1020,14 +1025,14 @@ body {
                   </div>
                   <span class="date-badge badge-full">満席</span>
                 </div>
-                <label class="date-card">
-                  <input type="checkbox" name="session-dates[]" value="２月１０日（水）13:30〜 テーマ①「園が必要な備蓄とは」">
+                <div class="date-card sold-out">
+                  <input type="checkbox" disabled>
                   <div class="date-info">
                     <p class="date-main">２月１０日（水）</p>
                     <p class="date-time">13:30〜15:00</p>
                   </div>
-                  <span class="date-badge badge-open">受付中</span>
-                </label>
+                  <span class="date-badge badge-full">満席</span>
+                </div>
                 <label class="date-card">
                   <input type="checkbox" name="session-dates[]" value="３月１２日（金）13:30〜 テーマ①「園が必要な備蓄とは」">
                   <div class="date-info">
@@ -1051,14 +1056,14 @@ body {
                   </div>
                   <span class="date-badge badge-full">満席</span>
                 </div>
-                <label class="date-card">
-                  <input type="checkbox" name="session-dates[]" value="２月２５日（木）13:30〜 テーマ②「発災後のリスクを知るための情報収集とは」">
+                <div class="date-card sold-out">
+                  <input type="checkbox" disabled>
                   <div class="date-info">
                     <p class="date-main">２月２５日（木）</p>
                     <p class="date-time">13:30〜15:00</p>
                   </div>
-                  <span class="date-badge badge-open">受付中</span>
-                </label>
+                  <span class="date-badge badge-full">満席</span>
+                </div>
                 <label class="date-card">
                   <input type="checkbox" name="session-dates[]" value="３月３１日（水）13:30〜 テーマ②「発災後のリスクを知るための情報収集とは」">
                   <div class="date-info">
@@ -1094,6 +1099,27 @@ body {
                 </label>
               </div>
             </div>
+          </div>
+
+          <div class="field field-full" id="field-media" style="margin-top:16px;">
+            <label>どのようにして知りましたか？<span class="req">必須</span><span style="font-size:12px;font-weight:500;color:#666;margin-left:6px;">複数チェック可</span></label>
+            <div class="radio-group media-group">
+              <label class="radio-item"><input type="checkbox" name="media[]" value="口コミ"> <span>口コミ</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="ＪＤＲＳからの案内メール"> <span>ＪＤＲＳからの案内メール</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="都道府県からの通知（案内）"> <span>都道府県からの通知（案内）</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="区市町村からの通知（案内）"> <span>区市町村からの通知（案内）</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="協議会等からの通知（案内）"> <span>協議会等からの通知（案内）</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="ＨＰ"> <span>ＨＰ</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="ＳＮＳ"> <span>ＳＮＳ</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="ファックス"> <span>ファックス</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="ＤＭ"> <span>ＤＭ</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="メディア"> <span>メディア</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="新聞・雑誌"> <span>新聞・雑誌</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="紹介"> <span>紹介</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="関連団体等から情報提供"> <span>関連団体等から情報提供</span></label>
+              <label class="radio-item"><input type="checkbox" name="media[]" value="その他"> <span>その他</span></label>
+            </div>
+            <p class="field-error" id="media-error">いずれか１つ以上選択してください</p>
           </div>
         </div>
 
@@ -1207,6 +1233,11 @@ body {
     } else {
       document.getElementById('field-terminals').classList.remove('has-error');
     }
+
+    // どのようにして知りましたか バリデーション
+    const mediaChecked = document.querySelectorAll('input[name="media[]"]:checked').length;
+    document.getElementById('field-media').classList.toggle('has-error', mediaChecked === 0);
+    if(mediaChecked === 0) ok = false;
 
     const emailVal = document.getElementById('email').value;
     if(emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)){
