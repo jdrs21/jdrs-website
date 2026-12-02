@@ -45,7 +45,12 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f4f0;color:var(--text);
 .contact-cta a:hover{opacity:0.85}
 .site-footer{background:var(--navy);color:rgba(255,255,255,0.55);text-align:center;padding:22px 16px;font-size:12px}
 .site-footer a{color:var(--gold);text-decoration:none}
-@media(max-width:600px){.donation-card,.philosophy-card{padding:18px 16px}}
+.ehon-row{display:flex;gap:24px;align-items:flex-start}
+.ehon-cover{flex-shrink:0;width:200px;text-align:center}
+.ehon-cover img{width:100%;height:auto;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.15);display:block}
+.ehon-cover p{font-size:11px;color:#666;margin-top:8px;line-height:1.5}
+.ehon-body{flex:1;min-width:0}
+@media(max-width:600px){.donation-card,.philosophy-card{padding:18px 16px}.ehon-row{flex-direction:column;align-items:center}.ehon-cover{width:180px}.ehon-body{width:100%}}
 </style>
 </head>
 <body>
@@ -64,6 +69,36 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f4f0;color:var(--text);
   <div class="philosophy-card">
     <h3>ＪＤＲＳの寄贈方針</h3>
     <p>過去の災害の教訓をもとに、寄贈先のリスクに応じた災害対応資材を選び、寄付を通じて贈っています。基本的な考え方は、<strong style="color:var(--gold);">備蓄品よりも災害直後の命に直結する資材を優先する</strong>ことです。</p>
+  </div>
+
+  <div class="year-section">
+    <div class="year-label">２０２６年 寄付報告</div>
+    <div class="donation-card">
+      <h3>ＪＤＲＳ制作　防災絵本購入　東日本大震災にて被災した子ども（親を亡くした子どもたち）へ寄付いたします。</h3>
+      <div class="ehon-row">
+      <div class="ehon-cover">
+        <img src="img_cache/ehon-guragura-cover.png" alt="ＪＤＲＳ制作 防災絵本「ぐらぐら（じしん）がきたら どうするの？」表紙" loading="lazy">
+        <p>ＪＤＲＳ制作 防災絵本<br>「ぐらぐらがきたら どうするの？」</p>
+      </div>
+      <div class="ehon-body">
+      <div class="donor-info">
+        <span class="donor-badge">寄付者：１０法人</span>
+      </div>
+      <ul class="gift-list">
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">社会福祉法人やまもも福祉会　やまもも保育園</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">社会福祉法人　満福祉会　みや保育園</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">社会福祉法人真人舎　かわせみこども園</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">学校法人　西都学園　あいいく幼稚園</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">社会福祉法人　翠会</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">社会福祉法人　大貫福祉会　大貫保育園</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">一般社団法人　空翔会</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">学校法人みやざき福祉学園　桜ヶ丘幼稚園</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">社会福祉法人くじら　とりのきくじら保育園</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">アデランテ株式会社</div></div></li>
+      </ul>
+      </div>
+      </div>
+    </div>
   </div>
 
   <div class="year-section">
@@ -88,7 +123,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f4f0;color:var(--text);
   <div class="year-section">
     <div class="year-label">２０２３年 寄付・寄贈実績</div>
     <div class="donation-card">
-      <h3>愛媛県松山市の方からのご寄付による寄贈</h3>
+      <h3>愛媛県松山市（東方林督様）の方からのご寄付による寄贈</h3>
       <ul class="gift-list">
         <li class="gift-item">
           <div class="gift-icon">🌊</div>
