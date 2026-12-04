@@ -50,6 +50,25 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f4f0;color:var(--text);
 .ehon-cover img{width:100%;height:auto;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.15);display:block}
 .ehon-cover p{font-size:11px;color:#666;margin-top:8px;line-height:1.5}
 .ehon-body{flex:1;min-width:0}
+.year-label-flex{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}
+.year-alert{color:var(--red);font-size:clamp(17px,2.4vw,22px);font-weight:900;font-family:'Noto Serif JP',serif}
+.ehon-about{margin-top:24px;padding-top:20px;border-top:1px dashed rgba(34,168,96,0.35)}
+.ehon-about-title{font-family:'Noto Serif JP',serif;font-size:16px;font-weight:900;color:var(--navy);margin-bottom:12px;text-align:center}
+.ehon-intro{background:#fdf6dc;border-radius:14px;padding:18px 22px;margin-bottom:16px}
+.ehon-intro h4{color:#e8710a;font-size:17px;font-weight:900;margin-bottom:8px}
+.ehon-intro p{font-size:13px;line-height:1.85;color:#333}
+.ehon-twocol{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.ehon-feature{border:3px solid #3fae49;border-radius:14px;padding:16px 20px;background:#fff}
+.ehon-feature h4{color:#2e8b3a;font-size:16px;font-weight:900;margin-bottom:10px}
+.ehon-feature ul{list-style:none;padding:0}
+.ehon-feature li{position:relative;padding-left:26px;font-size:13px;line-height:1.7;margin-bottom:8px;color:#333}
+.ehon-feature li::before{content:'✓';position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:#3fae49;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ehon-staff{border:3px dotted #f07a1a;border-radius:14px;padding:16px 20px;background:#fffaf3}
+.ehon-staff h4{color:#e8710a;font-size:16px;font-weight:900;margin-bottom:10px}
+.ehon-staff p{font-size:13px;line-height:1.8;color:#333}
+.report-note{margin-top:20px;padding:14px 18px;background:rgba(198,153,58,0.08);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-size:13px;line-height:1.8;color:#333}
+.report-note strong{color:var(--navy)}
+@media(max-width:600px){.ehon-twocol{grid-template-columns:1fr}.ehon-intro,.ehon-feature,.ehon-staff{padding:14px 16px}}
 @media(max-width:600px){.donation-card,.philosophy-card{padding:18px 16px}.ehon-row{flex-direction:column;align-items:center}.ehon-cover{width:180px}.ehon-body{width:100%}}
 </style>
 </head>
@@ -72,7 +91,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f4f0;color:var(--text);
   </div>
 
   <div class="year-section">
-    <div class="year-label">２０２６年 寄付報告</div>
+    <div class="year-label year-label-flex">２０２６年 寄付報告<span class="year-alert">東日本大震災で両親等を亡くされた子どもへ寄付</span></div>
     <div class="donation-card">
       <h3>ＪＤＲＳ制作　防災絵本購入　東日本大震災にて被災した子ども（親を亡くした子どもたち）へ寄付いたします。</h3>
       <div class="ehon-row">
@@ -82,7 +101,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f4f0;color:var(--text);
       </div>
       <div class="ehon-body">
       <div class="donor-info">
-        <span class="donor-badge">寄付者：１０法人</span>
+        <span class="donor-badge">寄付者：１１法人</span>
       </div>
       <ul class="gift-list">
         <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">社会福祉法人やまもも福祉会　やまもも保育園</div></div></li>
@@ -95,8 +114,37 @@ body{font-family:'Noto Sans JP',sans-serif;background:#f5f4f0;color:var(--text);
         <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">学校法人みやざき福祉学園　桜ヶ丘幼稚園</div></div></li>
         <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">社会福祉法人くじら　とりのきくじら保育園</div></div></li>
         <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">アデランテ株式会社</div></div></li>
+        <li class="gift-item"><div class="gift-icon">🤝</div><div class="gift-text"><div class="place">リトカ知育保育園水走WEST</div></div></li>
       </ul>
       </div>
+      </div>
+
+      <!-- 防災絵本の紹介 -->
+      <div class="ehon-about">
+        <p class="ehon-about-title">📖 寄付する防災絵本について</p>
+        <div class="ehon-intro">
+          <h4>⛑️ すべての園に、わかりやすい防災の力を</h4>
+          <p>阪神・淡路大震災、東日本大震災、西日本豪雨災害など、元自衛官として数多くの被災地を見てきました。保育・幼児教育の現場では「ダンゴムシポーズ」や「カエルポーズ」が広く知られています。一方、「揺れたらすぐ外へ出る」など指導に違いがあり、どう行動すればよいか迷う声もあります。行動をそろえると覚えやすい一方、状況によっては危険につながることもあります。大切なのは、園舎の耐震性、飛散防止フィルムや机の有無、園児の年齢、液状化の可能性などを踏まえ、行動や姿勢を選ぶことです。この絵本では、二つのポーズに「カメポーズ」を加え、転倒や落下物から身を守る姿勢を、状況に応じて選ぶことを学びます。日頃の繰り返しが、一人ひとりの命を守り、将来どこで暮らしても役立つ力になります。</p>
+        </div>
+        <div class="ehon-twocol">
+          <div class="ehon-feature">
+            <h4>📗 本絵本の特徴</h4>
+            <ul>
+              <li>「ダンゴムシポーズ」「カエルポーズ」から、新たに「カメポーズ」を取り入れ、転倒防止と落下物防護の両立を目指します。</li>
+              <li>年齢や成長に合わせて、自然に身につく構成です。</li>
+              <li>園児一人ひとりの命を守る力を育みます。</li>
+              <li>園だけでなく、家庭や地域での防災意識向上にもつながります。</li>
+            </ul>
+          </div>
+          <div class="ehon-staff">
+            <h4>📣 職員の皆さまへ</h4>
+            <p>職員の皆さまにおかれましても、ご自身の安全確保を第一に、園児の命を守る行動の指導に本教材をご活用ください。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-note">
+        📮 <strong>寄付後の活動内容は、ＨＰ・ＳＮＳ等からご報告いたします。</strong><br>また、各寄付者へ活動報告書等をお送りいたします。
       </div>
     </div>
   </div>
