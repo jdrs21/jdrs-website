@@ -1188,6 +1188,32 @@ body {
     </div>
   </div>
 
+  <!-- ★ ＢＣＰ訓練参加者の声・様子（YouTube動画）セクション -->
+  <div style="max-width:1200px;margin:-8px auto 20px;padding:0 24px;">
+    <div style="border-radius:14px;border:2px solid var(--gold);overflow:hidden;box-shadow:0 4px 16px rgba(10,22,40,0.2);">
+      <!-- クリックヘッダー -->
+      <button onclick="(function(){var c=document.getElementById('koe-video');var ico=document.getElementById('koe-ico');var f=document.getElementById('koe-iframe');if(c.style.display==='none'){c.style.display='block';ico.textContent='▲';if(!f.src){f.src=f.getAttribute('data-src');}}else{c.style.display='none';ico.textContent='▼';}})()" style="width:100%;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);border:none;cursor:pointer;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="background:var(--red);color:white;font-size:11px;font-weight:800;padding:3px 10px;border-radius:4px;letter-spacing:0.06em;flex-shrink:0;">動画</span>
+          <p style="color:white;font-family:'Noto Serif JP',serif;font-size:clamp(14px,2vw,19px);font-weight:700;margin:0;line-height:1.4;">ＢＣＰ訓練参加者の声・様子</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <span style="border:2px solid var(--gold);color:var(--gold-light);font-size:12px;font-weight:700;padding:5px 12px;border-radius:6px;white-space:nowrap;letter-spacing:0.05em;">動画はこちら</span>
+          <span id="koe-ico" style="color:var(--gold);font-size:20px;font-weight:700;">▼</span>
+        </div>
+      </button>
+      <!-- 展開：動画 -->
+      <div id="koe-video" style="display:none;background:var(--surface,#f8f7f4);padding:24px 28px;">
+        <div style="max-width:860px;margin:0 auto;">
+          <div style="position:relative;width:100%;padding-top:56.25%;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(10,22,40,0.2);background:#000;">
+            <iframe id="koe-iframe" data-src="https://www.youtube.com/embed/gD2TIZl6KDY?start=185&amp;rel=0" title="ＢＣＰ訓練参加者の声・様子" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p style="text-align:center;margin:12px 0 0;font-size:12px;"><a href="https://www.youtube.com/watch?v=gD2TIZl6KDY&amp;t=185s" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700;">▶ YouTubeで見る</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ★ 全業種受付中バナー -->
   <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
     <div style="background:linear-gradient(135deg,#0ea5e9,#0284c7);border-radius:14px;padding:5px;box-shadow:0 4px 16px rgba(14,165,233,0.35);">
